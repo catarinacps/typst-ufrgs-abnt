@@ -251,6 +251,41 @@
     }
 ]
 
+// The list of symbols (ABNT NBR 14724:2024, 4.2.1.12): laid out like the
+// list of abbreviations, but in order of first use in the text. glossarium
+// (0.5.10) labels every `@key`/`gls` use with `<__gls:key>`; symbols with no
+// use keep their given order, after the used ones.
+#let symbols-page(terms, labels) = page[
+    = #labels.list-of-symbols
+
+    #context {
+        let first-use(t) = {
+            let uses = query(label("__gls:" + t.key))
+            if uses.len() > 0 { uses.first().location().position() }
+        }
+        let used = ()
+        let unused = ()
+        for t in terms {
+            let pos = first-use(t)
+            if pos == none { unused.push(t.key) } else { used.push((t.key, pos)) }
+        }
+        let order = used.sorted(key: u => (u.at(1).page, u.at(1).y, u.at(1).x)).map(u => u.at(0)) + unused
+        // print-glossary sorts by string; zero-pad the rank.
+        let rank = order.enumerate().map(((i, k)) => (k, "0" * (6 - str(i).len()) + str(i))).to-dict()
+
+        set strong(delta: 0)
+        print-glossary(
+            terms,
+            show-all: true,
+            disable-back-references: true,
+            entry-sortkey: e => rank.at(e.key),
+            user-print-title: e => box(width: 1fr, e.short),
+            description-separator: [],
+            user-print-description: e => box(width: 4fr, e.description),
+        )
+    }
+]
+
 // Plain text of a string or content, for sorting.
 #let plain-text(it) = {
     if type(it) == str {

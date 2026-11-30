@@ -9,6 +9,11 @@
         (key: "abnt", short: "ABNT", long: "Associação Brasileira de Normas Técnicas"),
         (key: "sbc", short: "SBC", long: "Sociedade Brasileira de Computação")
     ),
+    symbols: (
+        (key: "bigo", short: $O(n)$, description: [Ordem de um algoritmo]),
+        (key: "omega", short: $omega$, description: [Velocidade angular]),
+        (key: "dab", short: $d_(a b)$, description: [Distância euclidiana]),
+    ),
     references: path("refs.bib")
 )
 
@@ -20,7 +25,7 @@
 
 Stuff! which is. #lorem(100)
 
-Very cool! @abnt e também @sbc. Cite Einstein's @einsteinNew1955.
+Very cool! @abnt e também @sbc. A distância $#gls("dab") <= 1$ e a ordem @bigo. Cite Einstein's @einsteinNew1955.
 
 = Another Chapter
 

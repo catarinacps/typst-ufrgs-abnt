@@ -187,6 +187,17 @@
     // Técnicas"),)`.
     abbreviations: (),
 
+    // List of symbols (lista de símbolos, ABNT NBR 14724:2024, 4.2.1.12),
+    // printed after the list of abbreviations only when non-empty, in the
+    // order the symbols are first used in the text; symbols never used go
+    // last, in the order given here. Entries are glossarium entries with the
+    // symbol in `short` and its meaning in `description` (no `long`, so a
+    // symbol never expands on first use), e.g. `((key: "dab", short:
+    // $d_(a b)$, description: [Euclidean distance]),)`. Only uses written as
+    // `@dab` or, inside math, `#gls("dab")` count; keys must be unique across
+    // `abbreviations`, `symbols` and `glossary`.
+    symbols: (),
+
     language: "en",
 
     // Overrides for the fixed texts of the document language, e.g.
@@ -228,8 +239,16 @@
 
     body,
 ) = {
+    for entry in symbols {
+        assert(
+            "long" not in entry,
+            message: "typst-ufrgs-abnt: symbol `" + entry.at("key", default: "?")
+                + "` has a `long` form; put its meaning in `description` instead",
+        )
+    }
+
     show: make-glossary
-    register-glossary(abbreviations + glossary)
+    register-glossary(abbreviations + symbols + glossary)
 
     let labels = make-labels(language, labels)
 
@@ -429,6 +448,10 @@
 
         if abbreviations.len() > 0 {
             abbreviations-page(abbreviations, labels)
+        }
+
+        if symbols.len() > 0 {
+            symbols-page(symbols, labels)
         }
 
         // ABNT NBR 6027, 5.1-5.2: section numbers flush left, all titles
