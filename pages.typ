@@ -37,7 +37,7 @@
 
         set align(horizon)
 
-        text(size: 14pt, strong(document.title))
+        text(size: 14pt, strong(upper(document.title)))
 
         if middle != none {
             v(1cm)
