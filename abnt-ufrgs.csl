@@ -287,7 +287,7 @@
   </macro>
   <macro name="doi">
     <!-- DOI, quando houver, antes de "Disponível em:" (ABNT NBR 6023:2018, 7.7.6 e 7.8.5) -->
-    <text variable="DOI" prefix="DOI: " suffix=". "/>
+    <text variable="DOI" prefix="DOI " suffix=". "/>
   </macro>
   <macro name="access">
     <!-- Macro utilizada para apresentar a URL do site utilizado e data de acesso -->
@@ -623,8 +623,10 @@
             </group>
           </if>
           <else>
-            <text variable="edition"/>
-            <text term="edition" form="short" suffix="."/>
+            <group delimiter=" ">
+              <text variable="edition"/>
+              <text term="edition" form="short" suffix="."/>
+            </group>
           </else>
         </choose>
       </if>
@@ -889,15 +891,16 @@
             <text macro="edition" suffix=". "/>
             <text macro="publisher"/>
             <text variable="ISSN" prefix="ISSN " suffix=". "/>
-            <text macro="collection-title" prefix="(" suffix="). "/>
             <text macro="locators" suffix=". "/>
             <text variable="medium" suffix=". "/>
+            <text macro="collection-title" prefix="(" suffix="). "/>
             <choose>
               <if variable="genre" match="any">
                 <!-- incluido title-short para funcionar o que seria medium no Mendeley -->
                 <text variable="title-short" suffix=". "/>
               </if>
             </choose>
+            <text variable="ISBN" prefix="ISBN " suffix=". "/>
             <text macro="doi"/>
             <text macro="access"/>
           </group>
