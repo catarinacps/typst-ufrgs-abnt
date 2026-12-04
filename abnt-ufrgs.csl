@@ -612,24 +612,21 @@
     </date>
   </macro>
   <macro name="edition">
-    <!-- Macro responsável por mostrar o número da edição. Atualmente sem diferenciar a língua do documento para apresentar as edições -->
+    <!-- Edição (ABNT NBR 6023:2018, 8.3): numérica vira "3. ed."; qualquer outra é transcrita como consta no
+         documento. A versão de documentos eletrônicos equivale à edição (8.3.2), e o Typst não repassa o campo
+         `version` do BibTeX ao CSL, então versões vão no campo `edition` (e.g. "Release 2.0", "Version 1.0A").
+         Limitação: o is-numeric do CSL aceita prefixo e sufixo, então "Version 2" ou "2nd" contam como numéricos e
+         ganham "ed."; versões precisam de um ponto ("Version 2.0") para serem transcritas como estão -->
     <choose>
-      <if type="book chapter" match="any">
-        <choose>
-          <if is-numeric="edition">
-            <group delimiter=" ">
-              <number variable="edition" form="numeric" suffix="."/>
-              <text term="edition" form="short" suffix="."/>
-            </group>
-          </if>
-          <else>
-            <group delimiter=" ">
-              <text variable="edition"/>
-              <text term="edition" form="short" suffix="."/>
-            </group>
-          </else>
-        </choose>
+      <if is-numeric="edition">
+        <group delimiter=" ">
+          <number variable="edition" form="numeric" suffix="."/>
+          <text term="edition" form="short" suffix="."/>
+        </group>
       </if>
+      <else>
+        <text variable="edition"/>
+      </else>
     </choose>
   </macro>
   <macro name="locators">
@@ -1210,6 +1207,7 @@
             <text macro="author" suffix=". "/>
             <text variable="authority" suffix=". "/>
             <text macro="title" suffix=" "/>
+            <text macro="edition" suffix=". "/>
             <text macro="place"/>
             <text macro="issued"/>
             <text variable="genre" suffix=". "/>
@@ -1300,6 +1298,7 @@
           <!-- Formato padrão para documentos não previstos -->
           <text macro="author" suffix=". "/>
           <text macro="title"/>
+          <text macro="edition" suffix=". "/>
           <text macro="container-contributors"/>
           <text macro="secondary-contributors"/>
           <text macro="container-title"/>
