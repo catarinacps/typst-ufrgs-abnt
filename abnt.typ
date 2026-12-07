@@ -583,6 +583,24 @@
     )
 
     show table.cell: set text(size: 10pt)
+    show table.cell: set par(justify: false)
+
+    // ABNT NBR 10520: in running text, authors are joined by "and" ("e"), not
+    // by the ";" of the parenthetical citation. Typst renders prose and author
+    // citations with the parenthetical name list (it ignores the CSL 1.1
+    // cs:intext element; see typst/citationberg#52), so the separators are
+    // rewritten here.
+    show cite.where(form: "prose").or(cite.where(form: "author")): it => {
+        show regex("^[^;(]+(; [^;(]+)+.*$"): m => {
+            let (names, rest) = m.text.match(regex("^([^(]+?)(\s*\(.*)?$")).captures
+            let names = names.split("; ")
+            let last = if text.lang == "pt" { " e " }
+                else if names.len() > 2 { ", and " }
+                else { " and " }
+            names.slice(0, -1).join(", ") + last + names.last() + if rest != none { rest }
+        }
+        it
+    }
 
     show std-figure.where(kind: raw): set par(leading: single-spacing)
 

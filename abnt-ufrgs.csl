@@ -285,6 +285,44 @@
       </else>
     </choose>
   </macro>
+  <macro name="author-intext">
+    <!-- Autor na citação narrativa (cs:intext, CSL 1.1): nomes unidos por "e"/"and" em vez de ";" (ABNT NBR 10520) -->
+    <choose>
+      <if type="broadcast motion_picture song" match="any">
+        <text variable="title" form="short" text-case="uppercase" quotes="false"/>
+      </if>
+      <else-if type="musical_score" match="any">
+        <names variable="composer">
+          <name form="short" and="text" delimiter=", " delimiter-precedes-last="contextual" initialize-with=". " name-as-sort-order="all">
+            <name-part name="family"/>
+            <name-part name="given"/>
+          </name>
+        </names>
+      </else-if>
+      <else>
+        <names variable="author">
+          <name form="short" and="text" delimiter=", " delimiter-precedes-last="contextual" initialize-with=". " name-as-sort-order="all">
+            <name-part name="family"/>
+            <name-part name="given"/>
+          </name>
+          <et-al font-style="italic"/>
+          <substitute>
+            <names variable="editor"/>
+            <names variable="translator"/>
+            <choose>
+              <if type="book">
+                <!-- uso do título quando não houver autor -->
+                <text variable="title" form="short"/>
+              </if>
+              <else>
+                <text variable="title" form="short" quotes="false"/>
+              </else>
+            </choose>
+          </substitute>
+        </names>
+      </else>
+    </choose>
+  </macro>
   <macro name="doi">
     <!-- DOI, quando houver, antes de "Disponível em:" (ABNT NBR 6023:2018, 7.7.6 e 7.8.5) -->
     <text variable="DOI" prefix="DOI " suffix=". "/>
@@ -788,6 +826,14 @@
       </choose>
     </layout>
   </citation>
+  <intext et-al-min="4" et-al-use-first="1" delimiter-precedes-et-al="never">
+    <!-- CITAÇÃO NARRATIVA (CSL 1.1 cs:intext): só o autor, ex. "Sanches e Pereira"; o ano entre parênteses vem de cs:citation -->
+    <!-- Ignorado pelo Typst até typst/citationberg#52 e a mudança correspondente no Hayagriva; até lá, abnt.typ reescreve os separadores -->
+    <!-- delimiter-precedes-last="contextual" dá "A, B, and C" em inglês, mas também "A, B, e C" em português -->
+    <layout>
+      <text macro="author-intext"/>
+    </layout>
+  </intext>
   <bibliography et-al-min="4" et-al-use-first="1" line-spacing="1" entry-spacing="1">
     <!-- REFERÊNCIAS: a partir de 4 autores utiliza et al., alinhamento a esquerda, espaçamento simples e uma linha entre referências -->
     <sort>
